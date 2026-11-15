@@ -1,8 +1,9 @@
-from Identifier.ImageBasedIdentifier import ImageBasedIdentifier
+from Identifier.FaceIdentifiers.FaceIdentifier import FaceIdentifier
+from Identifier.ImageManipulationUtils import ImageManipulationUtils
 import cv2
 import config
 
-class FaceIdentifier(ImageBasedIdentifier):
+class FaceIdentifierTraditional(FaceIdentifier):
 
     def __init__(self, id_size):
         """
@@ -16,15 +17,6 @@ class FaceIdentifier(ImageBasedIdentifier):
         self.__id_size = id_size
 
     def _preprocessing(self, sample):
-        """
-        Prepares the given for identification
-        
-            Args:
-                sample: containing pose and corresponing frame
-            
-            Returns:
-                square, grayscale region of self.__id_size dimensions 
-        """
         
         pose, frame = sample
         
@@ -33,9 +25,9 @@ class FaceIdentifier(ImageBasedIdentifier):
         ear_r = pose[8]
             
         padding = 30
-        ear_to_ear_distance = self._calculate_distance(ear_l, ear_r)
+        ear_to_ear_distance = ImageManipulationUtils._calculate_distance(ear_l, ear_r)
             
-        cropped_frame = self._crop_around(frame, nose, round(padding + ear_to_ear_distance))
+        cropped_frame = ImageManipulationUtils._crop_around(frame, nose, round(padding + ear_to_ear_distance))
 
         if cropped_frame is None:
             return None

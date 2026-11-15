@@ -3,6 +3,7 @@ from Point import Point
 import math
 from TargetSelection.PoseDistance import PoseDistance
 from Identifier.Identifier import Identifier
+import bisect
 from Identifier.Verdict import Verdict
 
 class TargetSelector:
@@ -23,8 +24,8 @@ class TargetSelector:
     
     def enroll(self, samples):
         """
-        Used to extract and store identifiying data
-        
+        Used to extract and store identifiying data from the pose that is closest to the center of the frame.
+    
         Args:
             samples: List of tuple(list(list(Point)), list(mp.image))
         """
@@ -58,31 +59,23 @@ class TargetSelector:
             pose: List of landmarks representing the selected pose.
         
         """
-        filtered_poses = []
+        ordered_by_distance = []
         for pose in poses:
-            
             distance_from_center = self._pose_distance_from_center(pose)
-            verdict = self.__identifier1.verify((pose, frame))
+            bisect.insort(ordered_by_distance, PoseDistance(pose, distance_from_center)) 
+
+        fall_back = []
+        for pose_and_distance in ordered_by_distance:
+            verdict1 = self.__identifier1.verify((pose_and_distance.pose, frame))
+            if verdict1 == Verdict.MATCH:
+                print("here")
+                return pose_and_distance.pose
             
-            if verdict == Verdict.MATCH:
-                filtered_poses.append(PoseDistance(pose, distance_from_center))     
-        
-        second_filter = []
-        for pose_and_distance in filtered_poses:
-            verdict = self.__identifier2.verify((pose_and_distance.pose, frame))
-            
-            if verdict == Verdict.MATCH:
-                second_filter.append(pose_and_distance)
-        
-        if not second_filter and not filtered_poses:
-            return None
-        elif second_filter:
-            second_filter.sort()
-            print("here")
-            return second_filter[0].pose
-        elif filtered_poses:
-            filtered_poses.sort()
-            return filtered_poses[0].pose
+            verdict2 = self.__identifier2.verify((pose_and_distance.pose, frame))
+            if verdict2 == Verdict.MATCH:
+                fall_back.append(pose_and_distance.pose)
+
+        return None
                 
     def _pose_distance_from_center(self, pose):
         """

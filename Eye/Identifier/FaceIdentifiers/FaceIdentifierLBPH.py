@@ -1,20 +1,17 @@
-from Identifier.FaceIdentifier import FaceIdentifier
+from Identifier.FaceIdentifiers.FaceIdentifierTraditional import FaceIdentifierTraditional
 import cv2
 import numpy as np
 from Identifier.Verdict import Verdict
+import config
 
 
-class FaceIdentifierLBPH(FaceIdentifier):
-    def __init__(self, id_size, threshold):
+class FaceIdentifierLBPH(FaceIdentifierTraditional):
+    def __init__(self, id_size):
         """
         Class constructor
-
-            Args:
-                threshold: value in (0,1], indicating a similarity score above which a verification is considered successful.
         """
 
         super().__init__(id_size)
-        self.__threshold = threshold
         self.__enrolled = False
         self.__identifier = cv2.face.LBPHFaceRecognizer_create(
             radius=1,
@@ -53,8 +50,9 @@ class FaceIdentifierLBPH(FaceIdentifier):
         
         max_distance = 4 * self.__identifier.getGridX() * self.__identifier.getGridY()
         similarity = 1 - distance/max_distance
+        print(similarity)
         
-        if similarity >= self.__threshold:
+        if similarity >= config.face_id_LBPH_threshold:
             return Verdict.MATCH
         else:
             return Verdict.NO_MATCH    

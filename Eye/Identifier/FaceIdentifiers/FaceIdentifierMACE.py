@@ -1,8 +1,8 @@
-from Identifier.FaceIdentifier import FaceIdentifier
+from Identifier.FaceIdentifiers.FaceIdentifierTraditional import FaceIdentifierTraditional
 import cv2
 from Identifier.Verdict import Verdict
 
-class FaceIdentifierMACE(FaceIdentifier):
+class FaceIdentifierMACE(FaceIdentifierTraditional):
     def __init__(self, id_size):
         super().__init__(id_size)
         self.__identifier = cv2.face.MACE.create(id_size)

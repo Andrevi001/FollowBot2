@@ -1,11 +1,11 @@
-from Identifier.Identifier import Identifier
 import config
 import math
 import Point
 
-class ImageBasedIdentifier(Identifier):
+class ImageManipulationUtils():
 
-    def _crop_around(self, frame, center: Point, length: int):
+    @staticmethod
+    def _crop_around(frame, center: Point, length: int):
         """
         Crops a square with the specified side length, centered around the given point in the frame.
         
@@ -18,7 +18,8 @@ class ImageBasedIdentifier(Identifier):
         """
 
         img = frame.numpy_view()
-        h, w = img.shape[:2]
+        h = config.height
+        w = config.width
 
         x = round(center.x * w) - length // 2
         y = round(center.y * h) - length // 2
@@ -29,7 +30,8 @@ class ImageBasedIdentifier(Identifier):
 
         return img[y:y1, x:x1]
 
-    def _calculate_distance(self, point_a, point_b):
+    @staticmethod
+    def _calculate_distance(point_a, point_b):
         """
         Used to calculate the distance between two given Point.
         The calculated distance is in pixels so it depends on the camera resolution (config.width, config.height.)

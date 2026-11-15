@@ -19,6 +19,9 @@ face_id_LBPH_size = 100
 #FaceIdentifierMACE
 face_id_MACE_size = 100
 
+#FaceIdentifierSFace
+face_id_SFace_max_distance = 1.128
+
 #Serial config
 serial_path = '/dev/ttyAMA0'
 serial_baudrate = 115200
