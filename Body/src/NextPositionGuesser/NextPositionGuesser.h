@@ -11,13 +11,12 @@ struct NextPositionGuesser {
     private:
     CircularList panValues;
     CircularList tiltValues;
-    CircularList distanceValues;
 
     int16_t weightedAverage(const int16_t* valori);
 
     public:
-    void addValues(int16_t pan, int16_t tilt, uint8_t distance);
-    void guess(int16_t& predictedPan, int16_t& predictedTilt, int16_t& predictedDistance);
+    void addValues(int16_t pan, int16_t tilt);
+    void guess(int16_t& predictedPan, int16_t& predictedTilt);
 };
 
 #endif

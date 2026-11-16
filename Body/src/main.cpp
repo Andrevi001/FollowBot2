@@ -1,7 +1,8 @@
 #include <Arduino.h>
 #include "utils/utils.h"
 #include "Pan_Tilt/Pan_Tilt.h"
-#include "motors/motors.h"
+#include "pins.h"
+#include "ToF/ToF.h"
 
 void setup() {
     //Serial communication
@@ -10,6 +11,11 @@ void setup() {
 
     //initializing Pan_Tilt
     Pan_Tilt::getInstance().begin();
+
+    //initializing ToF
+    ToF::getInstance().begin();
+    
+    
 
     //initializing wheel control pins
     pinMode(STBY, OUTPUT);
@@ -27,13 +33,10 @@ void setup() {
     digitalWrite(STBY, HIGH);
 
     //Starting message.
-    Serial.println("Hello!");
+    Serial.println("Ready!");
 }
 
 void loop() {
     readUpdate();
-
-    approach = data.distance > MaxDistanceCm && data.header == 70;
-    recede = data.distance < MinDistanceCm && data.distance > 20 && data.header == 70;
     react();
 }

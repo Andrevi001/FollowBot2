@@ -12,7 +12,6 @@ struct updateData {
     uint8_t header;
     int8_t pan_next;
     int8_t tilt_next;
-    uint8_t distance;
 };
 
 extern updateData data;

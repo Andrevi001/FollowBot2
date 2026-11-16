@@ -26,10 +26,9 @@ int16_t NextPositionGuesser::weightedAverage(const int16_t* values) {
  * @param tilt value
  * @param distance value
  */
-void NextPositionGuesser::addValues(int16_t pan, int16_t tilt, uint8_t distance) {
+void NextPositionGuesser::addValues(int16_t pan, int16_t tilt) {
     panValues.add(pan);
     tiltValues.add(tilt);
-    distanceValues.add(distance);
 }
 
 /**
@@ -39,8 +38,7 @@ void NextPositionGuesser::addValues(int16_t pan, int16_t tilt, uint8_t distance)
  * @param predictedTilt pointer to the predicted value of the next tilt offset
  * @param predictedDistance pointer to the predicted value of the next distance
  */
-void NextPositionGuesser::guess(int16_t& predictedPan, int16_t& predictedTilt, int16_t& predictedDistance) {
+void NextPositionGuesser::guess(int16_t& predictedPan, int16_t& predictedTilt) {
     predictedPan = weightedAverage(panValues.getEntries());
     predictedTilt = weightedAverage(tiltValues.getEntries());
-    predictedDistance = weightedAverage(distanceValues.getEntries());
 }

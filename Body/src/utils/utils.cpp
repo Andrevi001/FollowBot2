@@ -3,6 +3,8 @@
 #include "motors/motors.h"
 #include "Pan_Tilt/Pan_Tilt.h"
 #include "MotionState/MotionState.h"
+#include "pins.h"
+#include "ToF/ToF.h"
 
 updateData data;
 Pan_Tilt& pt = Pan_Tilt::getInstance();
@@ -22,18 +24,15 @@ void readUpdate() {
         data.header = Serial2.read();
         data.pan_next = Serial2.read();
         data.tilt_next = Serial2.read();
-        data.distance = Serial2.read();
 
         if (data.header == 70 || data.header == 76) {
-            guesser.addValues(data.pan_next, data.tilt_next, data.distance);
+            guesser.addValues(data.pan_next, data.tilt_next);
         } else {
             int16_t panGuess;
             int16_t tiltGuess;
-            int16_t distanceGuess;
-            guesser.guess(panGuess, tiltGuess, distanceGuess);
+            guesser.guess(panGuess, tiltGuess);
             data.pan_next = (int8_t)panGuess;
             data.tilt_next = (int8_t)tiltGuess;
-            data.distance =(uint8_t)distanceGuess;
         }
 
         newData = true;
@@ -64,6 +63,11 @@ void alignCameraAndBody(uint8_t limSx, uint8_t limDx) {
  * The rover will approach if the distance is over 160cm, it will recede if the distance is between 20cm and 100cm.
  */
 void FwBw() {
+    uint16_t distance = ToF::getInstance().distance();
+    
+    approach = distance > MaxDistanceCm && data.header == 70;
+    recede = distance < MinDistanceCm && distance > 20 && data.header == 70;
+
     if (approach) {
         if (pt.getPan() > 100 || pt.getPan() < 70) {
             alignCameraAndBody(100, 70);

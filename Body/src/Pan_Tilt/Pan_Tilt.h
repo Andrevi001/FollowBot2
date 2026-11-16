@@ -1,10 +1,7 @@
 #ifndef Pan_Tilt_H
 #define Pan_Tilt_H
 
-#include <ESP32Servo.h>
-
-constexpr uint8_t PAN = 26;
-constexpr uint8_t TILT = 25;
+#include "ESP32Servo.h"
 
 /**
  * Singleton class designed to manage the Pan/Tilt system.
