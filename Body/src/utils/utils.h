@@ -16,8 +16,6 @@ struct updateData {
 
 extern updateData data;
 extern NextPositionGuesser guesser;
-extern bool approach;
-extern bool recede;
 extern bool newData;
 const uint8_t MaxDistanceCm = 160;
 const uint8_t MinDistanceCm = 100;
@@ -27,5 +25,8 @@ void readUpdate();
 void alignCameraAndBody(uint8_t limSx, uint8_t limDx);
 void FwBw();
 void react();
+void taskReadUpdate(void *parameter);
+void taskToFUpdate(void *parameter);
+void taskReact(void *parameter);
 
 #endif

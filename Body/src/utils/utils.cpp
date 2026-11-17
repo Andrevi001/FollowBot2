@@ -17,10 +17,10 @@ bool newData = false;
 
 /** 
  * Used to read the data sent by the center of processing through Serial2.
- * The data is read in blocks of 4 bytes, to be then saved in the updateData structure. 
+ * The data is read in blocks of 3 bytes, to be then saved in the updateData structure. 
  */
 void readUpdate() {
-    while (Serial2.available() >= 4) {
+    while (Serial2.available() >= 3) {
         data.header = Serial2.read();
         data.pan_next = Serial2.read();
         data.tilt_next = Serial2.read();
@@ -63,11 +63,6 @@ void alignCameraAndBody(uint8_t limSx, uint8_t limDx) {
  * The rover will approach if the distance is over 160cm, it will recede if the distance is between 20cm and 100cm.
  */
 void FwBw() {
-    uint16_t distance = ToF::getInstance().distance();
-    
-    approach = distance > MaxDistanceCm && data.header == 70;
-    recede = distance < MinDistanceCm && distance > 20 && data.header == 70;
-
     if (approach) {
         if (pt.getPan() > 100 || pt.getPan() < 70) {
             alignCameraAndBody(100, 70);
@@ -96,6 +91,13 @@ void react() {
     if (state.state() == TOWER) {
         alignCameraAndBody(150,20);
     }
+
+    uint16_t distance = ToF::getInstance().distance();
+    Serial.printf("distance %d\n", distance);
+    
+    approach = distance > MaxDistanceCm && data.header == 70;
+    recede = distance < MinDistanceCm && distance > 20 && data.header == 70;
+
     
     if (approach || recede) {
         FwBw();
@@ -103,5 +105,35 @@ void react() {
     } else if (state.state() == ROVER) {
         Stop();
         state.tower();
+    }
+}
+
+/**
+ * Wrapping utils.readUpdate() for FreeRTOS use.
+ */
+void taskReadUpdate(void *parameter) {
+    while(true) {
+        readUpdate();
+        vTaskDelay(pdMS_TO_TICKS(2));
+    }
+}
+
+/**
+ * Wrapping ToF::getInstance().update() for FreeRTOS use.
+ */
+void taskToFUpdate(void *parameter) {
+    while (true){
+        ToF::getInstance().update();
+        vTaskDelay(pdMS_TO_TICKS(2));
+    }
+}
+
+/**
+ * Wrapping utils.react() for FreeRTOS use.
+ */
+void taskReact(void *parameter) {
+    while (true){
+        react();
+        vTaskDelay(pdMS_TO_TICKS(2));
     }
 }

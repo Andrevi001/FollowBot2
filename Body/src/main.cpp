@@ -3,6 +3,7 @@
 #include "Pan_Tilt/Pan_Tilt.h"
 #include "pins.h"
 #include "ToF/ToF.h"
+#include "freertos/task.h"
 
 void setup() {
     //Serial communication
@@ -13,9 +14,7 @@ void setup() {
     Pan_Tilt::getInstance().begin();
 
     //initializing ToF
-    ToF::getInstance().begin();
-    
-    
+    bool ToFInit = ToF::getInstance().begin();
 
     //initializing wheel control pins
     pinMode(STBY, OUTPUT);
@@ -33,10 +32,40 @@ void setup() {
     digitalWrite(STBY, HIGH);
 
     //Starting message.
+    if (!ToFInit) {
+        Serial.println("Initialization failed");
+        return;
+    }
+
+    xTaskCreate(
+    taskReadUpdate,
+    "readUpdate",
+    4096,
+    nullptr,
+    1,
+    nullptr
+    );
+
+    xTaskCreate(
+    taskToFUpdate,
+    "ToFUpdate",
+    4096,
+    nullptr,
+    1,
+    nullptr
+    );
+
+    xTaskCreate(
+    taskReact,
+    "react",
+    4096,
+    nullptr,
+    1,
+    nullptr
+    );
+
     Serial.println("Ready!");
 }
 
 void loop() {
-    readUpdate();
-    react();
 }
