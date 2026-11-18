@@ -21,6 +21,20 @@ bool ToF::begin() {
         return false;
     }
 
+    sensor.setTimeout(100);
+
+    sensor.setSignalRateLimit(0.1);
+
+    sensor.setVcselPulsePeriod(
+        VL53L0X::VcselPeriodPreRange, 18
+    );
+
+    sensor.setVcselPulsePeriod(
+        VL53L0X::VcselPeriodFinalRange, 14
+    );
+
+    sensor.setMeasurementTimingBudget(50000);
+
     sensor.startContinuous();
     return true;
 }
@@ -29,9 +43,11 @@ bool ToF::begin() {
  * Used to update last recorded distance
  */
 void ToF::update() {
-    distance_cm.store(
-        sensor.readRangeContinuousMillimeters() / 10
-    );
+    uint16_t distance = sensor.readRangeContinuousMillimeters() / 10;
+
+    if (distance != 819) {
+        distance_cm.store(distance);
+    }
 }
 
 /**

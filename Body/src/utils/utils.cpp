@@ -124,7 +124,7 @@ void taskReadUpdate(void *parameter) {
 void taskToFUpdate(void *parameter) {
     while (true){
         ToF::getInstance().update();
-        vTaskDelay(pdMS_TO_TICKS(2));
+        vTaskDelay(pdMS_TO_TICKS(1));
     }
 }
 
@@ -134,6 +134,6 @@ void taskToFUpdate(void *parameter) {
 void taskReact(void *parameter) {
     while (true){
         react();
-        vTaskDelay(pdMS_TO_TICKS(2));
+        vTaskDelay(pdMS_TO_TICKS(1));
     }
 }
