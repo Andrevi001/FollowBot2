@@ -1,7 +1,9 @@
-#ifndef Pins_H
-#define Pins_H
+#ifndef Config_H
+#define Config_H
 
 #include <Arduino.h>
+
+//--------------------PINS-------------------//
 
 //------------------PAN_TILT-------------------
 
@@ -29,5 +31,10 @@ constexpr uint8_t BIN2 = 19; // white
 
 constexpr uint8_t ToFSDA = 23;
 constexpr uint8_t ToFSCL = 22;
+
+//------------GLOBAL VARIABLES---------------//
+
+constexpr uint8_t Pan_center = 85;
+constexpr uint8_t Tilt_center = 30;
 
 #endif

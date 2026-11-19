@@ -22,7 +22,7 @@ class ToF {
         static ToF& getInstance();
 
         bool begin();
-        void update();
+        void update(int16_t angle);
         uint16_t distance();
 };
 

@@ -1,7 +1,8 @@
 #include "ToF.h"
-#include "pins.h"
+#include "config.h"
 #include "Wire.h"
 #include "VL53L0X.h"
+#include "cmath"
 
 /**
  * Used to obtain Singleton instance
@@ -40,13 +41,17 @@ bool ToF::begin() {
 }
 
 /**
- * Used to update last recorded distance
+ * Used to update last recorded distance projecting the measurement on the horizontal axis according to the given angle.
+ * 
+ * @param angle of measurement in degrees.
  */
-void ToF::update() {
-    uint16_t distance = sensor.readRangeContinuousMillimeters() / 10;
+void ToF::update(int16_t angle) {
 
-    if (distance != 819) {
-        distance_cm.store(distance);
+    uint16_t distance = sensor.readRangeContinuousMillimeters();
+    
+
+    if (distance != 8190 && distance != 8191) {
+        distance_cm.store(lround((distance * cos(angle * PI / 180.0f)) / 10));
     }
 }
 

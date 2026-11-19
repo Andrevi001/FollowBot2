@@ -25,8 +25,8 @@ void readUpdate();
 void alignCameraAndBody(uint8_t limSx, uint8_t limDx);
 void FwBw();
 void react();
-void taskReadUpdate(void *parameter);
-void taskToFUpdate(void *parameter);
-void taskReact(void *parameter);
+void taskReadUpdate(void* parameter);
+void taskToFUpdate(void* parameter);
+void taskReact(void* parameter);
 
 #endif

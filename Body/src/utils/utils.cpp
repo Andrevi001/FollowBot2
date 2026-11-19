@@ -3,7 +3,7 @@
 #include "motors/motors.h"
 #include "Pan_Tilt/Pan_Tilt.h"
 #include "MotionState/MotionState.h"
-#include "pins.h"
+#include "config.h"
 #include "ToF/ToF.h"
 
 updateData data;
@@ -89,18 +89,17 @@ void react() {
     }
     
     if (state.state() == TOWER) {
-        alignCameraAndBody(150,20);
+        //alignCameraAndBody(150,20);
     }
 
     uint16_t distance = ToF::getInstance().distance();
-    Serial.printf("distance %d\n", distance);
     
     approach = distance > MaxDistanceCm && data.header == 70;
     recede = distance < MinDistanceCm && distance > 20 && data.header == 70;
 
     
     if (approach || recede) {
-        FwBw();
+        //FwBw();
         state.rover();
     } else if (state.state() == ROVER) {
         Stop();
@@ -123,7 +122,7 @@ void taskReadUpdate(void *parameter) {
  */
 void taskToFUpdate(void *parameter) {
     while (true){
-        ToF::getInstance().update();
+        ToF::getInstance().update(Pan_Tilt::getInstance().getTilt() - (Tilt_center + 45) );
         vTaskDelay(pdMS_TO_TICKS(1));
     }
 }

@@ -1,7 +1,7 @@
 #include <Arduino.h>
 #include "utils/utils.h"
 #include "Pan_Tilt/Pan_Tilt.h"
-#include "pins.h"
+#include "config.h"
 #include "ToF/ToF.h"
 #include "freertos/task.h"
 

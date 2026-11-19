@@ -1,5 +1,5 @@
 #include "Pan_Tilt.h"
-#include "pins.h"
+#include "config.h"
 
 Pan_Tilt::Pan_Tilt() {}
 
@@ -7,6 +7,8 @@ Pan_Tilt::Pan_Tilt() {}
  * Function used to initialize the system
  */
 void Pan_Tilt::begin() {
+    pan = Pan_center;
+    tilt = Tilt_center;
     servoPan.attach(PAN);
     servoTilt.attach(TILT);
     centerFov(); 
