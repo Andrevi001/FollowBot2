@@ -1,6 +1,18 @@
 #include "Pan_Tilt.h"
+#include "config.h"
 
 Pan_Tilt::Pan_Tilt() {}
+
+/**
+ * Function used to initialize the system
+ */
+void Pan_Tilt::begin() {
+    pan = Pan_center;
+    tilt = Tilt_center;
+    servoPan.attach(PAN);
+    servoTilt.attach(TILT);
+    centerFov(); 
+}
 
 /**
  * Function used to center the FOV
@@ -10,15 +22,6 @@ void Pan_Tilt::centerFov() {
     tilt = 30;
     servoPan.write(pan);
     servoTilt.write(tilt);
-}
-
-/**
- * Function used to initialize the system
- */
-void Pan_Tilt::begin() {
-    servoPan.attach(PAN);
-    servoTilt.attach(TILT);
-    centerFov(); 
 }
 
 /**

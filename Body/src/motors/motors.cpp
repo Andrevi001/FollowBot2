@@ -1,5 +1,6 @@
 #include <Arduino.h>
 #include "motors.h"
+#include "config.h"
 
 void Forward() {
   //Right wheel

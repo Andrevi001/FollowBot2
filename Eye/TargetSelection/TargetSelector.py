@@ -68,13 +68,14 @@ class TargetSelector:
         for pose_and_distance in ordered_by_distance:
             verdict1 = self.__identifier1.verify((pose_and_distance.pose, frame))
             if verdict1 == Verdict.MATCH:
-                print("here")
                 return pose_and_distance.pose
             
             verdict2 = self.__identifier2.verify((pose_and_distance.pose, frame))
             if verdict2 == Verdict.MATCH:
                 fall_back.append(pose_and_distance.pose)
 
+        if fall_back:
+            return fall_back[0]
         return None
                 
     def _pose_distance_from_center(self, pose):

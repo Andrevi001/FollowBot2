@@ -6,20 +6,20 @@ from TargetTracking.TargetTracker import TargetTracker
 from TargetDetection.TargetDetector import TargetDetector
 from Distance.DistanceLogger import DistanceLogger
 from Identifier.ChromaticIdentifier import ChromaticIdentifier
-#from Identifier.FaceIdentifiers.FaceIdentifierLBPH import FaceIdentifierLBPH
+from Identifier.FaceIdentifiers.FaceIdentifierLBPH import FaceIdentifierLBPH
 #from Identifier.FaceIdentifiers.FaceIdentifierMACE import FaceIdentifierMACE
-from Identifier.FaceIdentifiers.FaceIdentifierSFace import FaceIdentifierSFace
+#from Identifier.FaceIdentifiers.FaceIdentifierSFace import FaceIdentifierSFace
 from TargetSelection.TargetSelector import TargetSelector
 
 cam = Camera()
 target_detector = TargetDetector() 
 shoulders_log = DistanceLogger(config.distance_log_path)
 chromatic_id = ChromaticIdentifier(config.chromatic_id_threshold, config.chromatic_id_portion, config.chromatic_id_adaption_rate)
-face_id = FaceIdentifierSFace()
+face_id = FaceIdentifierLBPH(config.face_id_LBPH_size)
 target_selector = TargetSelector(face_id,chromatic_id)
-target_tracker = TargetTracker(shoulders_log.K_distance())
+target_tracker = TargetTracker()
 log_body_measurements = False
-show_frame = False
+show_frame = True
 serial0 = None
 
 def imprint(num_frames):
@@ -70,7 +70,7 @@ def main_loop():
 
             if trackingInfo and secondaryInfo:
                 for trackingData, secondaryData in zip(trackingInfo, secondaryInfo):
-                    pan, tilt, distance = trackingData
+                    pan, tilt = trackingData
                     center, shoulder_r, shoulder_l = secondaryData
         
                     cv2.circle(old_frame, (center[0], center[1]), 3, (0, 255, 0), -1)
@@ -80,15 +80,15 @@ def main_loop():
                         shoulders_log.add_distance(shoulder_r, shoulder_l)
         
                     if send_frame and not log_body_measurements:
-                        serial0.write(bytes([config.header_found, pan & 0xFF, tilt & 0xFF, distance & 0xFF]))
+                        serial0.write(bytes([config.header_found, pan & 0xFF, tilt & 0xFF]))
                         send_frame = False
                     elif send_frame and log_body_measurements:
-                        serial0.write(bytes([config.header_logging, pan & 0xFF, tilt & 0xFF, distance & 0xFF]))
+                        serial0.write(bytes([config.header_logging, pan & 0xFF, tilt & 0xFF]))
                         send_frame = False
                     else:
                         send_frame = True
         else:
-            serial0.write(bytes([config.header_not_found, 0, 0, 0]))
+            serial0.write(bytes([config.header_not_found, 0, 0]))
                 
                 
         if old_frame is not None and show_frame:

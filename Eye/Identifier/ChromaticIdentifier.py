@@ -31,6 +31,10 @@ class ChromaticIdentifier(Identifier):
             
             if mean_color is not None:
                 mean_colors.append(mean_color)
+            
+        if not mean_colors:
+            print("chromatic enrollment failed")
+            return
         
         self.__id = np.mean(mean_colors, axis=0)
 

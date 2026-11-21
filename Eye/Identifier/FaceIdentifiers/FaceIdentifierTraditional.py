@@ -37,11 +37,11 @@ class FaceIdentifierTraditional(FaceIdentifier):
         y = int(nose.y * config.height)
         top_left = (x - half, y - half)
         bottom_right = (x + half, y + half)
-        if frame is not None:
+        """if frame is not None:
             img = frame.numpy_view().copy()
             cv2.rectangle(img, top_left, bottom_right, (0, 255, 0), 2)
             cv2.imshow("camera", img)
-            cv2.waitKey(1)
+            cv2.waitKey(1)"""
             
         gray_frame = cv2.cvtColor(cropped_frame, cv2.COLOR_BGR2GRAY)        
         height, width = gray_frame.shape

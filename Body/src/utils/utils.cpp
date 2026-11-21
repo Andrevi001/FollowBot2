@@ -3,6 +3,8 @@
 #include "motors/motors.h"
 #include "Pan_Tilt/Pan_Tilt.h"
 #include "MotionState/MotionState.h"
+#include "config.h"
+#include "ToF/ToF.h"
 
 updateData data;
 Pan_Tilt& pt = Pan_Tilt::getInstance();
@@ -15,25 +17,22 @@ bool newData = false;
 
 /** 
  * Used to read the data sent by the center of processing through Serial2.
- * The data is read in blocks of 4 bytes, to be then saved in the updateData structure. 
+ * The data is read in blocks of 3 bytes, to be then saved in the updateData structure. 
  */
 void readUpdate() {
-    while (Serial2.available() >= 4) {
+    while (Serial2.available() >= 3) {
         data.header = Serial2.read();
         data.pan_next = Serial2.read();
         data.tilt_next = Serial2.read();
-        data.distance = Serial2.read();
 
         if (data.header == 70 || data.header == 76) {
-            guesser.addValues(data.pan_next, data.tilt_next, data.distance);
+            guesser.addValues(data.pan_next, data.tilt_next);
         } else {
             int16_t panGuess;
             int16_t tiltGuess;
-            int16_t distanceGuess;
-            guesser.guess(panGuess, tiltGuess, distanceGuess);
+            guesser.guess(panGuess, tiltGuess);
             data.pan_next = (int8_t)panGuess;
             data.tilt_next = (int8_t)tiltGuess;
-            data.distance =(uint8_t)distanceGuess;
         }
 
         newData = true;
@@ -90,14 +89,50 @@ void react() {
     }
     
     if (state.state() == TOWER) {
-        alignCameraAndBody(150,20);
+        //alignCameraAndBody(150,20);
     }
+
+    uint16_t distance = ToF::getInstance().distance();
+    
+    approach = distance > MaxDistanceCm && data.header == 70;
+    recede = distance < MinDistanceCm && distance > 20 && data.header == 70;
+
     
     if (approach || recede) {
-        FwBw();
+        //FwBw();
         state.rover();
     } else if (state.state() == ROVER) {
         Stop();
         state.tower();
+    }
+}
+
+/**
+ * Wrapping utils.readUpdate() for FreeRTOS use.
+ */
+void taskReadUpdate(void *parameter) {
+    while(true) {
+        readUpdate();
+        vTaskDelay(pdMS_TO_TICKS(2));
+    }
+}
+
+/**
+ * Wrapping ToF::getInstance().update() for FreeRTOS use.
+ */
+void taskToFUpdate(void *parameter) {
+    while (true){
+        ToF::getInstance().update(Pan_Tilt::getInstance().getTilt() - (Tilt_center + 45) );
+        vTaskDelay(pdMS_TO_TICKS(1));
+    }
+}
+
+/**
+ * Wrapping utils.react() for FreeRTOS use.
+ */
+void taskReact(void *parameter) {
+    while (true){
+        react();
+        vTaskDelay(pdMS_TO_TICKS(1));
     }
 }
