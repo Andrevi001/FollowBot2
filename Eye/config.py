@@ -1,6 +1,6 @@
 #camera resolution
-width = 1024
-height = 768
+width = 680
+height = 480
 
 distance_log_path = "./Distance/K_Shoulders.txt"
 
