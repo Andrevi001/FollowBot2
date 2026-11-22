@@ -1,0 +1,69 @@
+LBPH results:
+        4x4 with 680x480 resolution:
+                AnalysisResult:
+  True Positive Rate: 0.184
+  False Positive Rate: 0.709
+  Accuracy: 0.228
+  Precision: 0.273
+  Average TP Score: 0.8171427249934323
+  Average FP Score: 0.8063748716884401
+        4x4 with 1024x768 resolution:
+                AnalysisResult:
+  True Positive Rate: 0.978
+  False Positive Rate: 0.560
+  Accuracy: 0.738
+  Precision: 0.684
+  Average TP Score: 0.8675620010163958
+  Average FP Score: 0.8096696863613059
+      8x8 with 680x480 resolution:
+                AnalysisResult:
+  True Positive Rate: 0.892
+  False Positive Rate: 0.000
+  Accuracy: 0.945
+  Precision: 1.000
+  Average TP Score: 0.6777354299931234
+  Average FP Score: nan
+        8x8 with 1024x768 resolution:
+                AnalysisResult:
+  True Positive Rate: 0.811
+  False Positive Rate: 0.175
+  Accuracy: 0.818
+  Precision: 0.821
+  Average TP Score: 0.6623532719223549
+  Average FP Score: 0.6082615746483842
+
+MACE results:
+        680x480 resolution:
+                AnalysisResult:
+  True Positive Rate: 0.670
+  False Positive Rate: 0.000
+  Accuracy: 0.849
+  Precision: 1.000
+  Average TP Score: None
+  Average FP Score: None
+        1024x768 resolution:
+                AnalysisResult:
+  True Positive Rate: 0.562
+  False Positive Rate: 0.027
+  Accuracy: 0.776
+  Precision: 0.950
+  Average TP Score: None
+  Average FP Score: None
+
+SFace results:
+        680x480 resolution:
+                AnalysisResult:
+  True Positive Rate: 0.995
+  False Positive Rate: 0.870
+  Accuracy: 0.584
+  Precision: 0.559
+  Average TP Score: 0.6820198313437806
+  Average FP Score: 0.9305112203799516
+        1024x768 resolution:
+                AnalysisResult:
+  True Positive Rate: 1.000
+  False Positive Rate: 0.960
+  Accuracy: 0.477
+  Precision: 0.466
+  Average TP Score: 0.6252469995625433
+  Average FP Score: 0.9143145324749133
