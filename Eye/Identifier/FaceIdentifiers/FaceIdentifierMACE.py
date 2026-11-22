@@ -32,6 +32,8 @@ class FaceIdentifierMACE(FaceIdentifierTraditional):
             return Verdict.NOT_VERIFIABLE
         
         match = self.__identifier.same(gray_and_resized)
+
+        print(match)
         
         if match:
             return Verdict.MATCH

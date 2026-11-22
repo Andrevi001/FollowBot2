@@ -6,16 +6,16 @@ from TargetTracking.TargetTracker import TargetTracker
 from TargetDetection.TargetDetector import TargetDetector
 from Distance.DistanceLogger import DistanceLogger
 from Identifier.ChromaticIdentifier import ChromaticIdentifier
-from Identifier.FaceIdentifiers.FaceIdentifierLBPH import FaceIdentifierLBPH
+#from Identifier.FaceIdentifiers.FaceIdentifierLBPH import FaceIdentifierLBPH
 #from Identifier.FaceIdentifiers.FaceIdentifierMACE import FaceIdentifierMACE
-#from Identifier.FaceIdentifiers.FaceIdentifierSFace import FaceIdentifierSFace
+from Identifier.FaceIdentifiers.FaceIdentifierSFace import FaceIdentifierSFace
 from TargetSelection.TargetSelector import TargetSelector
 
 cam = Camera()
 target_detector = TargetDetector() 
 shoulders_log = DistanceLogger(config.distance_log_path)
 chromatic_id = ChromaticIdentifier(config.chromatic_id_threshold, config.chromatic_id_portion, config.chromatic_id_adaption_rate)
-face_id = FaceIdentifierLBPH(config.face_id_LBPH_size)
+face_id = FaceIdentifierSFace()
 target_selector = TargetSelector(face_id,chromatic_id)
 target_tracker = TargetTracker()
 log_body_measurements = False

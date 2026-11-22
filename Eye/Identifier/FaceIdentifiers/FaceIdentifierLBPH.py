@@ -16,8 +16,8 @@ class FaceIdentifierLBPH(FaceIdentifierTraditional):
         self.__identifier = cv2.face.LBPHFaceRecognizer_create(
             radius=1,
             neighbors=8,
-            grid_x=4,
-            grid_y=4
+            grid_x=8,
+            grid_y=8
         )
         
     def enroll(self, samples):

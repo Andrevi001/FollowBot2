@@ -13,7 +13,8 @@ chromatic_id_threshold = 0.78
 chromatic_id_adaption_rate = 0.02
 
 #FaceIdentifierLBPH
-face_id_LBPH_threshold = 0.8
+face_id_LBPH_threshold_4x4 = 0.8
+face_id_LBPH_threshold_8x8 = 0.6
 face_id_LBPH_size = 100
 
 #FaceIdentifierMACE
