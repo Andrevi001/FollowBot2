@@ -1,6 +1,6 @@
 #camera resolution
-width = 680
-height = 480
+width = 1024
+height = 768
 
 distance_log_path = "./Distance/K_Shoulders.txt"
 
@@ -14,7 +14,7 @@ chromatic_id_adaption_rate = 0.02
 
 #FaceIdentifierLBPH
 face_id_LBPH_threshold_4x4 = 0.8
-face_id_LBPH_threshold_8x8 = 0.6
+face_id_LBPH_threshold_8x8 = 0.65
 face_id_LBPH_size = 100
 
 #FaceIdentifierMACE

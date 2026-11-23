@@ -15,22 +15,22 @@ LBPH results:
   Precision: 0.684
   Average TP Score: 0.8675620010163958
   Average FP Score: 0.8096696863613059
-      8x8 with 680x480 resolution:
-                AnalysisResult:
-  True Positive Rate: 0.892
+	8x8 with 680x480 resolution:
+		AnalysisResult:
+  True Positive Rate: 0.990
   False Positive Rate: 0.000
-  Accuracy: 0.945
+  Accuracy: 0.995
   Precision: 1.000
-  Average TP Score: 0.6777354299931234
+  Average TP Score: 0.7240984304865732
   Average FP Score: nan
-        8x8 with 1024x768 resolution:
-                AnalysisResult:
-  True Positive Rate: 0.811
-  False Positive Rate: 0.175
-  Accuracy: 0.818
-  Precision: 0.821
-  Average TP Score: 0.6623532719223549
-  Average FP Score: 0.6082615746483842
+	8x8 with 1024x768 resolution:
+		AnalysisResult:
+  True Positive Rate: 1.000
+  False Positive Rate: 0.081
+  Accuracy: 0.959
+  Precision: 0.923
+  Average TP Score: 0.7363398589989594
+  Average FP Score: 0.6575530657415989
 
 MACE results:
         680x480 resolution:
