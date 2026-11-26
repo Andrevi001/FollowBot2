@@ -49,7 +49,6 @@ void ToF::update(int16_t angle) {
 
     uint16_t distance = sensor.readRangeContinuousMillimeters();
     
-
     if (distance != 8190 && distance != 8191) {
         distance_cm.store(lround((distance * cos(angle * PI / 180.0f)) / 10));
     }

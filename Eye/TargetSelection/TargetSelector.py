@@ -69,12 +69,12 @@ class TargetSelector:
             verdict = self.__identifier1.verify((pose_and_distance.pose, frame))
             if verdict == Verdict.MATCH:
                 first_filter.append(pose_and_distance.pose)
-        
+
         second_filter = []
         for pose in first_filter:
             verdict = self.__identifier2.verify((pose, frame))
             if verdict == Verdict.MATCH:
-                second_filter.append(pose_and_distance.pose)
+                second_filter.append(pose)
         
         if second_filter:
             return second_filter[0]
