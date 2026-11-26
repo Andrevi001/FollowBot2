@@ -14,7 +14,8 @@ class TargetDetector:
         self.__new_targets = []
         self.__detection_frame = None
         self.__new_data = False
-        self._lock = threading.Lock()
+        self.__lock = threading.Lock()
+        self.__timestamp = 0
         base_options = python.BaseOptions(model_asset_path='Models/pose_landmarker_lite.task')
 
         options = vision.PoseLandmarkerOptions(
@@ -34,9 +35,8 @@ class TargetDetector:
         """
         mp_image = mp.Image(image_format=mp.ImageFormat.SRGB, data=frame)
 
-        
-        timestamp = int(time.perf_counter() * 1000)
-        self.detector.detect_async(mp_image, timestamp)
+        self.detector.detect_async(mp_image, self.__timestamp)
+        self.__timestamp = self.__timestamp + 1
 
 
     def _internal_callback(self, result, output_image, _timestamp_ms):
@@ -59,7 +59,7 @@ class TargetDetector:
 
                 targets.append(pose)
 
-        with self._lock:
+        with self.__lock:
             self.__new_targets = targets
             self.__new_data = True
             self.__detection_frame = output_image
@@ -71,7 +71,7 @@ class TargetDetector:
         Returns:
             List of Point or None, list that countains the key points of the detected poses in the frame, None if there's no new data 
         """
-        with self._lock:
+        with self.__lock:
             is_new = self.__new_data
             self.__new_data = False
             return self.__new_targets, self.__detection_frame, is_new
