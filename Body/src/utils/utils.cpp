@@ -20,13 +20,23 @@ bool newData = false;
  * The data is read in blocks of 3 bytes, to be then saved in the updateData structure. 
  */
 void readUpdate() {
-    while (Serial2.available() >= 3) {
-        data.header = Serial2.read();
-        data.pan_next = Serial2.read();
-        data.tilt_next = Serial2.read();
-        Serial.printf("header : %d, pan : %d, tilt : %d\n", data.header, data.pan_next, data.tilt_next);
+    while (Serial2.available() >= 5) {
+        uint8_t sync_byte = Serial2.read();
+        if (sync_byte == 170) {
+            data.header = Serial2.read();
+            data.pan_next = Serial2.read();
+            data.tilt_next = Serial2.read();
+            uint8_t checksum = Serial2.read();
+            Serial.printf("header : %d, pan : %d, tilt : %d checksum : %d\n", data.header, data.pan_next, data.tilt_next, checksum);
 
-        newData = true;
+            uint8_t compare_sum = (data.header + data.pan_next + data.tilt_next) % 256;
+
+            if (checksum == compare_sum) {
+                newData = true;
+            } else {
+                newData = false;
+            }
+        }
     }
 }
 
@@ -75,7 +85,7 @@ void FwBw() {
 void react() {
 
     if (newData) {
-        pt.updateServos(data.pan_next, data.tilt_next);
+        pt.updateServos(0, 0);
         newData = false;
     }
     

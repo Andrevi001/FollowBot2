@@ -27,7 +27,8 @@ face_id_SFace_max_distance = 1.128
 serial_path = '/dev/ttyAMA0'
 serial_baudrate = 115200
 
-#Serial header codes
+#Serial codes
+sync_byte = 170
 header_found = 70
 header_logging = 76
 header_not_found = 78

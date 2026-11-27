@@ -75,9 +75,12 @@ def main_loop():
                     #Warning: verify that the target is at 100 cm from the rover and that they don't move
                     shoulders_log.add_distance(shoulder_r, shoulder_l)
                 else:
-                    serial0.write(bytes([config.header_found, pan & 0xFF, tilt & 0xFF]))
+                    pan_byte = pan & 0xFF
+                    tilt_byte = tilt & 0xFF
+                    checksum = ((config.header_found + pan_byte + tilt_byte) % 256) & 0xFF
+                    serial0.write(bytes([config.sync_byte, config.header_found, pan_byte, tilt_byte, checksum]))
             else:
-                serial0.write(bytes([config.header_not_found, 0, 0]))
+                serial0.write(bytes([config.sync_byte, config.header_not_found, 0, 0, config.header_not_found]))
                 
                 
         if trackingPoint is not None and old_frame is not None and show_frame:
@@ -101,7 +104,7 @@ finally:
     cam.close()
     target_detector.close()
     if serial0 is not None and serial0.is_open:
-        serial0.write(bytes([config.header_not_found, 0, 0, 0]))
+        serial0.write(bytes([config.sync_byte, config.header_not_found, 0, 0, config.header_not_found]))
         serial0.close()
     shoulders_log.writeToFile()
     cv2.destroyAllWindows()
