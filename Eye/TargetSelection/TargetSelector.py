@@ -64,19 +64,22 @@ class TargetSelector:
             distance_from_center = self._pose_distance_from_center(pose)
             bisect.insort(ordered_by_distance, PoseDistance(pose, distance_from_center)) 
 
-        fall_back = []
+        first_filter = []
         for pose_and_distance in ordered_by_distance:
-            verdict1 = self.__identifier1.verify((pose_and_distance.pose, frame))
-            if verdict1 == Verdict.MATCH:
-                return pose_and_distance.pose
-            
-            verdict2 = self.__identifier2.verify((pose_and_distance.pose, frame))
-            if verdict2 == Verdict.MATCH:
-                fall_back.append(pose_and_distance.pose)
+            verdict = self.__identifier1.verify((pose_and_distance.pose, frame))
+            if verdict == Verdict.MATCH:
+                first_filter.append(pose_and_distance.pose)
 
-        if fall_back:
-            return fall_back[0]
-        return None
+        second_filter = []
+        for pose in first_filter:
+            verdict = self.__identifier2.verify((pose, frame))
+            if verdict == Verdict.MATCH:
+                second_filter.append(pose)
+        
+        if second_filter:
+            return second_filter[0]
+        else:
+            return None
                 
     def _pose_distance_from_center(self, pose):
         """

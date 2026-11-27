@@ -51,7 +51,7 @@ class FaceIdentifierLBPH(FaceIdentifierTraditional):
         max_distance = 4 * self.__identifier.getGridX() * self.__identifier.getGridY()
         similarity = 1 - distance/max_distance
         
-        if similarity >= config.face_id_LBPH_threshold:
+        if similarity >= config.face_id_LBPH_threshold_8x8:
             return Verdict.MATCH
         else:
             return Verdict.NO_MATCH    

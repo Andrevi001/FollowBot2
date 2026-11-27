@@ -6,17 +6,15 @@ from TargetTracking.TargetTracker import TargetTracker
 from TargetDetection.TargetDetector import TargetDetector
 from Distance.DistanceLogger import DistanceLogger
 from Identifier.ChromaticIdentifier import ChromaticIdentifier
-#from Identifier.FaceIdentifiers.FaceIdentifierLBPH import FaceIdentifierLBPH
-#from Identifier.FaceIdentifiers.FaceIdentifierMACE import FaceIdentifierMACE
-from Identifier.FaceIdentifiers.FaceIdentifierSFace import FaceIdentifierSFace
+from Identifier.FaceIdentifiers.FaceIdentifierLBPH import FaceIdentifierLBPH
 from TargetSelection.TargetSelector import TargetSelector
 
 cam = Camera()
 target_detector = TargetDetector() 
 shoulders_log = DistanceLogger(config.distance_log_path)
 chromatic_id = ChromaticIdentifier(config.chromatic_id_threshold, config.chromatic_id_portion, config.chromatic_id_adaption_rate)
-face_id = FaceIdentifierSFace()
-target_selector = TargetSelector(face_id,chromatic_id)
+face_id = FaceIdentifierLBPH(config.face_id_LBPH_size)
+target_selector = TargetSelector(chromatic_id, face_id)
 target_tracker = TargetTracker()
 log_body_measurements = False
 show_frame = True
@@ -51,7 +49,7 @@ def main_loop():
     """main Loop that coordinates the image capture, target detection/processing and movement data transmission."""
     
     old_frame = None
-    send_frame = True
+    trackingPoint = None
     
     while True:
                 
@@ -62,36 +60,28 @@ def main_loop():
             target_detector.detect_async(new_frame)
         
         detections, detection_frame,  new_data = target_detector.get_targets()
-            
-        if detections and old_frame is not None:
+
+        if detections and new_data and old_frame is not None :
         
             target = target_selector.select(detections, detection_frame)
             trackingInfo, secondaryInfo = target_tracker.processTarget(target)
 
             if trackingInfo and secondaryInfo:
-                for trackingData, secondaryData in zip(trackingInfo, secondaryInfo):
-                    pan, tilt = trackingData
-                    center, shoulder_r, shoulder_l = secondaryData
-        
-                    cv2.circle(old_frame, (center[0], center[1]), 3, (0, 255, 0), -1)
-        
-                    if log_body_measurements and new_data:
-                        #Warning: verify that the target is at 100 cm from the rover and that they don't move
-                        shoulders_log.add_distance(shoulder_r, shoulder_l)
-        
-                    if send_frame and not log_body_measurements:
-                        serial0.write(bytes([config.header_found, pan & 0xFF, tilt & 0xFF]))
-                        send_frame = False
-                    elif send_frame and log_body_measurements:
-                        serial0.write(bytes([config.header_logging, pan & 0xFF, tilt & 0xFF]))
-                        send_frame = False
-                    else:
-                        send_frame = True
-        else:
-            serial0.write(bytes([config.header_not_found, 0, 0]))
+                pan, tilt = trackingInfo
+                center, shoulder_r, shoulder_l = secondaryInfo
+                trackingPoint = center
+
+                if log_body_measurements:
+                    #Warning: verify that the target is at 100 cm from the rover and that they don't move
+                    shoulders_log.add_distance(shoulder_r, shoulder_l)
+                else:
+                    serial0.write(bytes([config.header_found, pan & 0xFF, tilt & 0xFF]))
+            else:
+                serial0.write(bytes([config.header_not_found, 0, 0]))
                 
                 
-        if old_frame is not None and show_frame:
+        if trackingPoint is not None and old_frame is not None and show_frame:
+            cv2.circle(old_frame, (trackingPoint[0], trackingPoint[1]), 3, (0, 255, 0), -1)
             cv2.imshow("camera", old_frame)
         
         if cv2.waitKey(1) == 27:

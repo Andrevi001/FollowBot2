@@ -24,16 +24,7 @@ void readUpdate() {
         data.header = Serial2.read();
         data.pan_next = Serial2.read();
         data.tilt_next = Serial2.read();
-
-        if (data.header == 70 || data.header == 76) {
-            guesser.addValues(data.pan_next, data.tilt_next);
-        } else {
-            int16_t panGuess;
-            int16_t tiltGuess;
-            guesser.guess(panGuess, tiltGuess);
-            data.pan_next = (int8_t)panGuess;
-            data.tilt_next = (int8_t)tiltGuess;
-        }
+        Serial.printf("header : %d, pan : %d, tilt : %d\n", data.header, data.pan_next, data.tilt_next);
 
         newData = true;
     }

@@ -10,13 +10,13 @@ class TargetTracker():
         """
         Class constructor
         """
-        self.pid_pan = PID(0.077, 0.002, 0.002)
-        self.pid_tilt = PID(0.065, 0.0025, 0.001)
+        self.pid_pan = PID(0.7, 0.085, 0.08)
+        self.pid_tilt = PID(0.8, 0.025, 0.06)
         self.deadZone = 0.04
 
     def processTarget(self, target):
         """
-        Used to calculate distance and position PID for the target.
+        Used to calculate distance and position Pan&Tilt PID for the target.
         This also returns secondary information such as center of targeting and two Point for the target.
         The two returned points locate the two shoulders.
 
@@ -25,12 +25,12 @@ class TargetTracker():
 
         Returns:
             tuple: (trackingInfo, secondaryInfo)
-            - trackingInfo: distance and PID for the target.
+            - trackingInfo: next Pan&Tilt values for the target.
             - secondaryInfo: contains secodary information, center and the two Point for the target.
         """
 
-        trackingInfo = []
-        secondaryInfo = []
+        trackingInfo = None
+        secondaryInfo = None
 
         if target is None:
             return trackingInfo, secondaryInfo
@@ -45,7 +45,7 @@ class TargetTracker():
         neck_base = Point((shoulder_r.x + shoulder_l.x) / 2.0, (shoulder_r.y + shoulder_l.y) / 2.0, (shoulder_r.visibility + shoulder_l.visibility) / 2.0)
 
         error_x = neck_base.x - 0.5
-        error_y = neck_base.y - 0.5
+        error_y = neck_base.y - 0.6
         center = (int(neck_base.x * config.width), int(neck_base.y * config.height))
             
         pan = 0
@@ -56,7 +56,7 @@ class TargetTracker():
         if abs(error_y) > self.deadZone:
             tilt = int(round(self.pid_tilt.calculatePID(error_y) * 42))
 
-        trackingInfo.append((pan, tilt))
-        secondaryInfo.append((center, shoulder_r, shoulder_l))
+        trackingInfo = (pan, tilt)
+        secondaryInfo = (center, shoulder_r, shoulder_l)
 
         return trackingInfo, secondaryInfo
