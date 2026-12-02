@@ -21,6 +21,7 @@ class TargetSelector:
         self.__center = Point(0.5, 0.5, 0)
         self.__identifier1 = identifier1
         self.__identifier2 = identifier2
+        self.__frames_since_confirm = 0
     
     def enroll(self, samples):
         """
@@ -59,6 +60,9 @@ class TargetSelector:
             pose: List of landmarks representing the selected pose.
         
         """
+
+        self.__frames_since_confirm += 1
+
         ordered_by_distance = []
         for pose in poses:
             distance_from_center = self._pose_distance_from_center(pose)
@@ -70,14 +74,21 @@ class TargetSelector:
             if verdict == Verdict.MATCH:
                 first_filter.append(pose_and_distance.pose)
 
-        second_filter = []
-        for pose in first_filter:
-            verdict = self.__identifier2.verify((pose, frame))
-            if verdict == Verdict.MATCH:
-                second_filter.append(pose)
+        if self.__frames_since_confirm >= config.confirmation_frame_num and len(first_filter) > 0:
+            second_filter = []
+            for pose in first_filter:
+                verdict = self.__identifier2.verify((pose, frame))
+                if verdict == Verdict.MATCH:
+                    second_filter.append(pose)
         
-        if second_filter:
-            return second_filter[0]
+            if second_filter:
+                self.__frames_since_confirm = 0
+                return second_filter[0]
+            else:
+                return None
+
+        if first_filter:
+            return first_filter[0]
         else:
             return None
                 

@@ -28,6 +28,7 @@ def imprint(num_frames):
         num_frames: number of frames used to extract the identification data.
     """
     
+    print("Imprinting...")
     samples = []
     cnt = 0
     while cnt < num_frames:
@@ -50,7 +51,7 @@ def main_loop():
     
     old_frame = None
     trackingPoint = None
-    
+    print("eccomi")
     while True:
                 
         new_frame = cam.get_frame()
@@ -93,6 +94,7 @@ def main_loop():
 try :
     cam.begin()
     serial0 = serial.Serial(config.serial_path, config.serial_baudrate, timeout=1)
+    serial0.write(bytes([config.sync_byte, config.header_start, 0, 0, config.header_start]))
     print("Initialized")
     imprint(config.imprinting_frame_num)
     main_loop()

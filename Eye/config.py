@@ -14,7 +14,7 @@ chromatic_id_adaption_rate = 0.02
 
 #FaceIdentifierLBPH
 face_id_LBPH_threshold_4x4 = 0.8
-face_id_LBPH_threshold_8x8 = 0.65
+face_id_LBPH_threshold_8x8 = 0.59
 face_id_LBPH_size = 100
 
 #FaceIdentifierMACE
@@ -29,6 +29,10 @@ serial_baudrate = 115200
 
 #Serial codes
 sync_byte = 170
+header_start = 83
 header_found = 70
 header_logging = 76
 header_not_found = 78
+
+#TargetSelector
+confirmation_frame_num = 20
