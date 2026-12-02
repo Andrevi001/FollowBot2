@@ -51,7 +51,7 @@ def main_loop():
     
     old_frame = None
     trackingPoint = None
-    
+    print("eccomi")
     while True:
                 
         new_frame = cam.get_frame()

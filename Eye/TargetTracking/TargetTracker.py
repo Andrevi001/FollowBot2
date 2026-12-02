@@ -10,7 +10,7 @@ class TargetTracker():
         """
         Class constructor
         """
-        self.pid_pan = PID(0.23, 0.09, 0.15)
+        self.pid_pan = PID(0.18, 0.07, 0.19)
         self.pid_tilt = PID(0.175, 0.02, 0.2)
         self.deadZone = 0.04
 
