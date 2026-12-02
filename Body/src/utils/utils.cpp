@@ -32,7 +32,11 @@ void readUpdate() {
             uint8_t compare_sum = (data.header + data.pan_next + data.tilt_next) % 256;
 
             if (checksum == compare_sum) {
-                newData = true;
+                if (data.header == 83) {
+                    pt.centerFov();
+                } else {
+                    newData = true;
+                }
             } else {
                 newData = false;
             }

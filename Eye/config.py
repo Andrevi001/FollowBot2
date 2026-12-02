@@ -29,6 +29,7 @@ serial_baudrate = 115200
 
 #Serial codes
 sync_byte = 170
+header_start = 83
 header_found = 70
 header_logging = 76
 header_not_found = 78
