@@ -1,7 +1,8 @@
 import config
 from Point import Point
+from Orientation import Orientation
 import math
-from TargetSelection.PoseDistance import PoseDistance
+from TargetSelection.PoseOrientationAndDistance import PoseOrientationAndDistance
 from Identifier.Identifier import Identifier
 import bisect
 from Identifier.Verdict import Verdict
@@ -65,8 +66,13 @@ class TargetSelector:
 
         ordered_by_distance = []
         for pose in poses:
-            distance_from_center = self._pose_distance_from_center(pose)
-            bisect.insort(ordered_by_distance, PoseDistance(pose, distance_from_center)) 
+            
+            shoulder_l = pose[11]
+            shoulder_r = pose[12]
+            
+            distance_from_center = self._pose_distance_from_center(shoulder_l, shoulder_r)
+            orientation = self._pose_orientation(shoulder_l, shoulder_r)
+            bisect.insort(ordered_by_distance, PoseOrientationAndDistance(pose, orientation, distance_from_center)) 
 
         first_filter = []
         for pose_and_distance in ordered_by_distance:
@@ -91,20 +97,43 @@ class TargetSelector:
             return first_filter[0]
         else:
             return None
+
+    def _pose_orientation(self, shoulder_l: Point, shoulder_r: Point):
+        """
+        Used to determine the pose's orientation.
+        If the pose is facing forward it will return Orientation.FRONT.
+        If the pose is facing backwards it will return Orientation.BACK.
+        If the pose is facing left or right it will return Orientation.SIDE.
+
+        Args:
+            shoulder_l: Point locating the left shoulder of the pose
+            shoulder_r: Point locating the right shoulder of the pose
+    
+        Returns:
+            Orientation object value
+        """
+
+        delta_x = shoulder_l.x - shoulder_r.x
+
+        if abs(delta_x) <= 0.10:
+            return Orientation.SIDE
+        elif delta_x > 0:
+            return Orientation.FRONT
+        else:
+            return Orientation.BACK
                 
-    def _pose_distance_from_center(self, pose):
+    def _pose_distance_from_center(self, shoulder_l: Point, shoulder_r: Point):
         """
         Used to calculate the distance between the pose and the center of the frame.
         The calculated distance is in pixels so it depends on the camera resolution (config.width, config.height.)
             
         Args:
-            pose: List of Point, pose keypoints.
+            shoulder_l: Point locating the left shoulder of the pose
+            shoulder_r: Point locating the right shoulder of the pose
+
         Returns:
             distance in pixels between pose and the center of the frame.
         """
-        
-        shoulder_l = pose[11]
-        shoulder_r = pose[12]
         
         pose_center = Point((shoulder_r.x + shoulder_l.x)/2, (shoulder_r.y + shoulder_l.y)/2, 0)
         
