@@ -1,5 +1,5 @@
 from Identifier.FaceIdentifiers.FaceIdentifier import FaceIdentifier
-from Identifier.ImageManipulationUtils import ImageManipulationUtils
+from ImageManipulationUtils import ImageManipulationUtils
 import cv2
 import config
 
@@ -25,7 +25,7 @@ class FaceIdentifierTraditional(FaceIdentifier):
         ear_r = pose[8]
             
         padding = 30
-        ear_to_ear_distance = ImageManipulationUtils._calculate_distance(ear_l, ear_r)
+        ear_to_ear_distance = ImageManipulationUtils._calculate_distance_pixels(ear_l, ear_r)
             
         cropped_frame = ImageManipulationUtils._crop_around(frame, nose, round(padding + ear_to_ear_distance))
 

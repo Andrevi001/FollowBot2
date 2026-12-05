@@ -1,5 +1,5 @@
 from Point import Point
-from Orientation import Orientation
+from TargetSelection.Orientation import Orientation
 
 class PoseOrientationAndDistance:
     def __init__(self, pose: list[Point], orientation: Orientation, distance: float):
@@ -9,7 +9,7 @@ class PoseOrientationAndDistance:
         Args:
             pose: List of Point containing pose keypoints
             orientation: pose's orientation
-            distance: distance from the center of the frame
+            distance: distance from the TargetSelector's spatial id 
         """
         
         self.__pose = pose

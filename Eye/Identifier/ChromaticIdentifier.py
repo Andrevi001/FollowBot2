@@ -1,5 +1,5 @@
 from Identifier.Identifier import Identifier
-from Identifier.ImageManipulationUtils import ImageManipulationUtils
+from ImageManipulationUtils import ImageManipulationUtils
 from Point import Point
 import numpy as np
 from Identifier.Verdict import Verdict
@@ -85,7 +85,7 @@ class ChromaticIdentifier(Identifier):
             
         shoulder_center = Point((shoulder_l.x + shoulder_r.x)/2, (shoulder_l.y + shoulder_r.y)/2 + 0.05, (shoulder_l.visibility + shoulder_r.visibility)/2)
 
-        distance = ImageManipulationUtils._calculate_distance(shoulder_l, shoulder_r)
+        distance = ImageManipulationUtils._calculate_distance_pixels(shoulder_l, shoulder_r)
         pixels = max(30, int(round(distance*self.__portion)))
 
         cropped_frame = ImageManipulationUtils._crop_around(frame, shoulder_center, pixels)

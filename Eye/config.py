@@ -2,6 +2,7 @@
 width = 680
 height = 480
 
+#Distance logger
 distance_log_path = "./Distance/K_Shoulders.txt"
 
 #Imprinting
@@ -35,4 +36,4 @@ header_logging = 76
 header_not_found = 78
 
 #TargetSelector
-confirmation_frame_num = 20
+TargetSelector_safety_range = 0.10
