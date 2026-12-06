@@ -86,6 +86,8 @@ class TargetSelector:
             distance_from_id = ImageManipulationUtils._calculate_distance_norm(self.__spatial_id, neck_base)
             orientation = self._pose_orientation(shoulder_l, shoulder_r)
             bisect.insort(ordered_by_distance, PoseOrientationAndDistance(pose, orientation, distance_from_id))
+
+        print(f"poses: {len(ordered_by_distance)}")
         
         if not self.__collision_detected:
             if len(ordered_by_distance) > 1:
@@ -104,15 +106,17 @@ class TargetSelector:
                 
                 distance_between_necks = ImageManipulationUtils._calculate_distance_norm(neck_base_first, neck_base_second)
                 
-                if distance_between_necks <= safe_range:
+                if distance_between_necks <= (safe_range * 1.5):
+                    print("HERE")
                     self.__collision_detected = True
             elif ordered_by_distance:
                 self.__spatial_id = self._extract_neck_base(ordered_by_distance[0].pose)
                 return ordered_by_distance[0].pose
+
         
         first_filter = []
         for pose_and_data in ordered_by_distance:
-            verdict = self.__identifier1.verify(pose_and_data.pose, frame)
+            verdict = self.__identifier1.verify((pose_and_data.pose, frame))
             if verdict == Verdict.MATCH:
                 first_filter.append(pose_and_data)
         
@@ -122,7 +126,7 @@ class TargetSelector:
         second_filter = []
         for pose_and_data in first_filter:
             if pose_and_data.orientation != Orientation.BACK:
-                verdict = self.__identifier2.verify(pose_and_data.pose, frame)
+                verdict = self.__identifier2.verify((pose_and_data.pose, frame))
                 if verdict == Verdict.MATCH:
                     second_filter.append(pose_and_data)
         

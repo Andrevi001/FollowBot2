@@ -21,6 +21,7 @@ class TargetDetector:
         options = vision.PoseLandmarkerOptions(
             base_options=base_options,
             running_mode=vision.RunningMode.LIVE_STREAM,
+            num_poses=3,
             result_callback=self._internal_callback
         )
 
