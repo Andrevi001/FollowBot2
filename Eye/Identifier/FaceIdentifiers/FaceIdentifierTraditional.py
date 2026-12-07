@@ -1,7 +1,6 @@
 from Identifier.FaceIdentifiers.FaceIdentifier import FaceIdentifier
 from ImageManipulationUtils import ImageManipulationUtils
 import cv2
-import config
 
 class FaceIdentifierTraditional(FaceIdentifier):
 
@@ -31,17 +30,6 @@ class FaceIdentifierTraditional(FaceIdentifier):
 
         if cropped_frame is None:
             return None
-
-        half = round(padding + ear_to_ear_distance) // 2
-        x = int(nose.x * config.width)
-        y = int(nose.y * config.height)
-        top_left = (x - half, y - half)
-        bottom_right = (x + half, y + half)
-        """if frame is not None:
-            img = frame.numpy_view().copy()
-            cv2.rectangle(img, top_left, bottom_right, (0, 255, 0), 2)
-            cv2.imshow("camera", img)
-            cv2.waitKey(1)"""
             
         gray_frame = cv2.cvtColor(cropped_frame, cv2.COLOR_BGR2GRAY)        
         height, width = gray_frame.shape

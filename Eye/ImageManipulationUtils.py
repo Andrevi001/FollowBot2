@@ -16,8 +16,7 @@ class ImageManipulationUtils():
         Returns:
             numpy.array containing the cropped area
         """
-
-        img = frame.numpy_view()
+        
         h = config.height
         w = config.width
 
@@ -28,7 +27,7 @@ class ImageManipulationUtils():
         if x < 0 or y < 0 or x1 > w or y1 > h:
             return None
 
-        return img[y:y1, x:x1]
+        return frame[y:y1, x:x1]
 
     @staticmethod
     def _calculate_distance_pixels(point_a, point_b):

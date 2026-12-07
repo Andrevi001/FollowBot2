@@ -3,21 +3,21 @@ import cv2
 import serial
 from Camera import Camera
 from TargetTracking.TargetTracker import TargetTracker
-from TargetDetection.TargetDetector import TargetDetector
+from TargetDetection.TargetDetectorMediaPipePose import TargetDetectorMediaPipePose
 from Distance.DistanceLogger import DistanceLogger
 from Identifier.ChromaticIdentifier import ChromaticIdentifier
 from Identifier.FaceIdentifiers.FaceIdentifierLBPH import FaceIdentifierLBPH
 from TargetSelection.TargetSelector import TargetSelector
 
 cam = Camera()
-target_detector = TargetDetector() 
+target_detector = TargetDetectorMediaPipePose() 
 shoulders_log = DistanceLogger(config.distance_log_path)
 chromatic_id = ChromaticIdentifier(config.chromatic_id_threshold, config.chromatic_id_portion, config.chromatic_id_adaption_rate)
 face_id = FaceIdentifierLBPH(config.face_id_LBPH_size)
 target_selector = TargetSelector(chromatic_id, face_id)
 target_tracker = TargetTracker()
 log_body_measurements = False
-show_frame = True
+show_frame = False
 serial0 = None
 
 def imprint(num_frames):
