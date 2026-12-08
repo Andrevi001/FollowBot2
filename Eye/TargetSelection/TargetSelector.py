@@ -5,7 +5,7 @@ from ImageManipulationUtils import ImageManipulationUtils
 from TargetSelection.PoseOrientationAndDistance import PoseOrientationAndDistance
 from TargetSelection.Orientation import Orientation
 from Identifier.Identifier import Identifier
-from TargetDetection.TargetDetector import TargetDetector
+from TargetDetection.KeypointsIndex import KeypointsIndex
 import bisect
 from Identifier.Verdict import Verdict
 
@@ -53,8 +53,8 @@ class TargetSelector:
         self.__identifier1.enroll(enrollement)
         self.__identifier2.enroll(enrollement)
 
-        shoulder_l = pose[TargetDetector.LEFT_SHOULDER_INDEX]
-        shoulder_r = pose[TargetDetector.RIGHT_SHOULDER_INDEX]
+        shoulder_l = pose[KeypointsIndex.LEFT_SHOULDER.value]
+        shoulder_r = pose[KeypointsIndex.RIGHT_SHOULDER.value]
         
         self.__spatial_id = Point((shoulder_r.x + shoulder_l.x) / 2.0, (shoulder_r.y + shoulder_l.y) / 2.0, (shoulder_r.visibility + shoulder_l.visibility) / 2.0)
 
@@ -80,8 +80,8 @@ class TargetSelector:
         ordered_by_distance = []
         for pose in poses:
             
-            shoulder_l = pose[TargetDetector.LEFT_SHOULDER_INDEX]
-            shoulder_r = pose[TargetDetector.RIGHT_SHOULDER_INDEX]
+            shoulder_l = pose[KeypointsIndex.LEFT_SHOULDER.value]
+            shoulder_r = pose[KeypointsIndex.RIGHT_SHOULDER.value]
             neck_base = self._extract_neck_base(pose)
             
             distance_from_id = ImageManipulationUtils._calculate_distance_norm(self.__spatial_id, neck_base)
@@ -95,8 +95,8 @@ class TargetSelector:
                 closest_pose = ordered_by_distance[0].pose
                 second_closest_pose = ordered_by_distance[1].pose
 
-                shoulder_l = closest_pose[TargetDetector.LEFT_SHOULDER_INDEX]
-                shoulder_r = closest_pose[TargetDetector.RIGHT_SHOULDER_INDEX]    
+                shoulder_l = closest_pose[KeypointsIndex.LEFT_SHOULDER.value]
+                shoulder_r = closest_pose[KeypointsIndex.RIGHT_SHOULDER.value]    
 
                 neck_base_first = self._extract_neck_base(closest_pose)
                 neck_base_second = self._extract_neck_base(second_closest_pose)
@@ -142,8 +142,8 @@ class TargetSelector:
             return None
         
     def _extract_neck_base(self, pose: list[Point]):
-            shoulder_l = pose[TargetDetector.LEFT_SHOULDER_INDEX]
-            shoulder_r = pose[TargetDetector.RIGHT_SHOULDER_INDEX]
+            shoulder_l = pose[KeypointsIndex.LEFT_SHOULDER.value]
+            shoulder_r = pose[KeypointsIndex.RIGHT_SHOULDER.value]
             
             return Point((shoulder_r.x + shoulder_l.x) / 2.0, (shoulder_r.y + shoulder_l.y) / 2.0, (shoulder_r.visibility + shoulder_l.visibility) / 2.0)
 

@@ -3,7 +3,7 @@ from ImageManipulationUtils import ImageManipulationUtils
 from Point import Point
 import numpy as np
 from Identifier.Verdict import Verdict
-
+from TargetDetection.KeypointsIndex import KeypointsIndex
 
 class ChromaticIdentifier(Identifier):
     def __init__(self, threshold, portion, adaptation_rate : float):
@@ -25,6 +25,7 @@ class ChromaticIdentifier(Identifier):
         self.__adaptation_rate = adaptation_rate
     
     def enroll(self, samples):
+        print("COLOR")
         mean_colors = []
         for pose, frame in samples:
             mean_color = self._calculate_mean_color(pose, frame)
@@ -80,8 +81,8 @@ class ChromaticIdentifier(Identifier):
             numpy.array that contains the average color in RGB format, [R, G, B]
         """
 
-        shoulder_l = pose[11]
-        shoulder_r = pose[12]
+        shoulder_l = pose[KeypointsIndex.LEFT_SHOULDER.value]
+        shoulder_r = pose[KeypointsIndex.RIGHT_SHOULDER.value]
             
         shoulder_center = Point((shoulder_l.x + shoulder_r.x)/2, (shoulder_l.y + shoulder_r.y)/2 + 0.05, (shoulder_l.visibility + shoulder_r.visibility)/2)
 

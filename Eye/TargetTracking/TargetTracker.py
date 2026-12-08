@@ -1,7 +1,7 @@
 import config
 from Point import Point
 from TargetTracking.PID import PID
-from TargetDetection.TargetDetector import TargetDetector
+from TargetDetection.KeypointsIndex import KeypointsIndex
 
 class TargetTracker():
     """Class designed for continuous tracking of the target."""
@@ -35,8 +35,8 @@ class TargetTracker():
         if target is None:
             return trackingInfo, secondaryInfo
 
-        shoulder_l = target[TargetDetector.LEFT_SHOULDER_INDEX]
-        shoulder_r = target[TargetDetector.RIGHT_SHOULDER_INDEX]
+        shoulder_l = target[KeypointsIndex.LEFT_SHOULDER.value]
+        shoulder_r = target[KeypointsIndex.RIGHT_SHOULDER.value]
 
         error_x = 0
         error_y = 0

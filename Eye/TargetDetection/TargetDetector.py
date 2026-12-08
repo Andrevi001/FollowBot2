@@ -3,9 +3,6 @@ from Point import Point
 import numpy as np
 
 class TargetDetector(ABC):
-
-    LEFT_SHOULDER_INDEX = 5
-    RIGHT_SHOULDER_INDEX = 6
     
     @abstractmethod
     def detect_async(self, frame) -> None:
@@ -22,25 +19,7 @@ class TargetDetector(ABC):
         Used to obtain the targets pose information.
 
         Each pose is represented by a list of Point objects containing
-        the following landmarks, in COCO-17 format:
-
-            0: nose
-            1: eye_left
-            2: eye_right
-            3: ear_left
-            4: ear_right
-            5: shoulder_left
-            6: shoulder_right
-            7: elbow_left
-            8: elbow_right
-            9: wrist_left
-            10: wrist_right
-            11: hip_left
-            12: hip_right
-            13: knee_left
-            14: knee_right
-            15: ankle_left
-            16: ankle_right
+        the landmarks indicated in TargetDetection.KeypointsIndex with the specified index.
             
         Point coordinates must be normalized between 0 and 1.
 

@@ -81,7 +81,7 @@ class TargetDetectorMediaPipePose(TargetDetector):
     
     def _standard_list_of_point(self, targets: list[list[Point]]):
         """
-        Used to map the 33 MediaPipePose pose landmarks to the 17 standard points described by TargetDetector
+        Used to map the 33 MediaPipePose pose landmarks to the 17 standard points described by TargetDetection.KeypointsIndex
         """
         
         standard_poses = []

@@ -1,6 +1,7 @@
 from Identifier.FaceIdentifiers.FaceIdentifier import FaceIdentifier
 from ImageManipulationUtils import ImageManipulationUtils
 import cv2
+from TargetDetection.KeypointsIndex import KeypointsIndex
 
 class FaceIdentifierTraditional(FaceIdentifier):
 
@@ -19,9 +20,9 @@ class FaceIdentifierTraditional(FaceIdentifier):
         
         pose, frame = sample
         
-        nose = pose[0]
-        ear_l = pose[7]
-        ear_r = pose[8]
+        nose = pose[KeypointsIndex.NOSE_INDEX.value]
+        ear_l = pose[KeypointsIndex.LEFT_EAR.value]
+        ear_r = pose[KeypointsIndex.RIGHT_EAR.value]
             
         padding = 30
         ear_to_ear_distance = ImageManipulationUtils._calculate_distance_pixels(ear_l, ear_r)
