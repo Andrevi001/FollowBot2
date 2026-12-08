@@ -17,7 +17,7 @@ face_id = FaceIdentifierLBPH(config.face_id_LBPH_size)
 target_selector = TargetSelector(chromatic_id, face_id)
 target_tracker = TargetTracker()
 log_body_measurements = False
-show_frame = False
+show_frame = True
 serial0 = None
 
 def imprint(num_frames):
@@ -37,7 +37,7 @@ def imprint(num_frames):
         if new_frame is not None:
             target_detector.detect_async(new_frame)
             
-            detections, detection_frame,  new_data = target_detector.get_targets()
+            new_data, detections, detection_frame = target_detector.get_targets()
             
             if detections and new_data:
                 samples.append((detections, detection_frame))
@@ -59,7 +59,7 @@ def main_loop():
             old_frame = new_frame
             target_detector.detect_async(new_frame)
         
-        detections, detection_frame,  new_data = target_detector.get_targets()
+        new_data, detections, detection_frame = target_detector.get_targets()
 
         if detections and new_data and old_frame is not None :
         

@@ -3,7 +3,6 @@ import mediapipe as mp
 from mediapipe.tasks import python
 from mediapipe.tasks.python import vision
 from Point import Point
-import numpy as np
 import threading
 
 class TargetDetectorMediaPipePose(TargetDetector):
@@ -74,7 +73,7 @@ class TargetDetectorMediaPipePose(TargetDetector):
         with self.__lock:
             is_new = self.__new_data
             self.__new_data = False
-            return self.__new_targets, self.__detection_frame, is_new
+            return is_new, self.__new_targets, self.__detection_frame
 
     def close(self):
 

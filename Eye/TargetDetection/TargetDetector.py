@@ -3,6 +3,9 @@ from Point import Point
 import numpy as np
 
 class TargetDetector(ABC):
+
+    LEFT_SHOULDER_INDEX = 5
+    RIGHT_SHOULDER_INDEX = 6
     
     @abstractmethod
     def detect_async(self, frame) -> None:
@@ -43,9 +46,9 @@ class TargetDetector(ABC):
 
         Returns:
             A tuple containing:
+                - bool: indicates whether the returned data is from a new detection.
                 - List[List[Point]]: detected poses and their landmarks.
                 - numpy.array: frame on which the detection was executed.
-                - bool: indicates whether the returned data is from a new detection.
         """
         ...
 

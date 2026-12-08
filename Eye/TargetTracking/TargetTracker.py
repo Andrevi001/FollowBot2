@@ -1,7 +1,7 @@
 import config
 from Point import Point
 from TargetTracking.PID import PID
-import math
+from TargetDetection.TargetDetector import TargetDetector
 
 class TargetTracker():
     """Class designed for continuous tracking of the target."""
@@ -35,8 +35,8 @@ class TargetTracker():
         if target is None:
             return trackingInfo, secondaryInfo
 
-        shoulder_l = target[11]
-        shoulder_r = target[12]
+        shoulder_l = target[TargetDetector.LEFT_SHOULDER_INDEX]
+        shoulder_r = target[TargetDetector.RIGHT_SHOULDER_INDEX]
 
         error_x = 0
         error_y = 0
