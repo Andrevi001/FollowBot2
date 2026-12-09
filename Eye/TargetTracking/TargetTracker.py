@@ -10,8 +10,8 @@ class TargetTracker():
         """
         Class constructor
         """
-        self.pid_pan = PID(0.15, 0.04, 0.14)
-        self.pid_tilt = PID(0.117, 0.03, 0.12)
+        self.pid_pan = PID(0.35, 0.0, 0.02)
+        self.pid_tilt = PID(0.15, 0.0, 0.0)
         self.deadZone = 0.04
 
     def processTarget(self, target):

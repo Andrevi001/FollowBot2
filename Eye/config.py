@@ -6,7 +6,7 @@ height = 480
 distance_log_path = "./Distance/K_Shoulders.txt"
 
 #Imprinting
-imprinting_frame_num = 80
+imprinting_frame_num = 40
 
 #ChromaticIdentifier init values
 chromatic_id_portion = 0.4

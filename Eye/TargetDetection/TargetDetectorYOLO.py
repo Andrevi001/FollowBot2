@@ -9,7 +9,6 @@ import time
 class TargetDetectorYOLO(TargetDetector):
     
     def __init__(self):
-        start = time.perf_counter() * 1000
         self.__detector = YOLO("Models/pose/YOLO/yolov8n-pose.onnx", task="pose")
         self.__is_new = False
         self.__targets = []
@@ -26,8 +25,6 @@ class TargetDetectorYOLO(TargetDetector):
             source=init_frame,
             verbose=False
         )
-
-        print(f"init: {time.perf_counter()*1000 - start}")
         
         self.__thread = threading.Thread(target=self._internal_detect, daemon=True)
         self.__running = True
@@ -60,9 +57,7 @@ class TargetDetectorYOLO(TargetDetector):
             results = None
 
             if frame_to_be_detected is not None:
-                start = time.perf_counter() * 1000
                 results = self.__detector.predict(source=frame_to_be_detected, verbose=False)
-                print(f"infer: {time.perf_counter()*1000 - start}")
             
                 result = results[0].keypoints
         

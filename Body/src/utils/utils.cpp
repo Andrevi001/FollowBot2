@@ -89,7 +89,7 @@ void FwBw() {
 void react() {
 
     if (newData) {
-        pt.updateServos(data.pan_next, data.tilt_next);
+        pt.updateServos(data.pan_next, 0);
         newData = false;
     }
     
