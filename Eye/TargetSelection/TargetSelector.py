@@ -28,13 +28,13 @@ class TargetSelector:
     
     def enroll(self, samples):
         """
-        Used to extract and store identifiying data from the pose that is closest to the center of the frame.
+        Used to extract and store identifying data from the pose that is closest to the center of the frame.
     
         Args:
             samples: List of tuple(list(list(Point)), list(mp.image))
         """
         
-        enrollement = []
+        enrollment = []
         pose = None
         center = Point(0.5, 0.5, 0)
         for poses, frame in samples:
@@ -47,23 +47,20 @@ class TargetSelector:
                     min_distance = distance_from_center
                     min_pose = pose
             
-            enrollement.append((min_pose, frame))
+            enrollment.append((min_pose, frame))
             pose = min_pose
         
-        self.__identifier1.enroll(enrollement)
-        self.__identifier2.enroll(enrollement)
-
-        shoulder_l = pose[KeypointsIndex.LEFT_SHOULDER.value]
-        shoulder_r = pose[KeypointsIndex.RIGHT_SHOULDER.value]
+        self.__identifier1.enroll(enrollment)
+        self.__identifier2.enroll(enrollment)
         
-        self.__spatial_id = Point((shoulder_r.x + shoulder_l.x) / 2.0, (shoulder_r.y + shoulder_l.y) / 2.0, (shoulder_r.visibility + shoulder_l.visibility) / 2.0)
+        self.__spatial_id = self._extract_neck_base(pose)
 
     def select(self, poses, frame):
         """
         Used to select the tracking target.
-        If there's no posibility of collission the given target will be the pose that is closest to the self._spatial_id.
+        If there's no possibility of collision the given target will be the pose that is closest to the self._spatial_id.
         In the event of a collision the target will be reidentified using first self.__identifier1 and second self.__identifier2.
-        If the idnetification fails it will return None.
+        If the identification fails it will return None.
         If used before a successful enrollment, it will return None.
         
         Args:
@@ -76,7 +73,7 @@ class TargetSelector:
         
         if self.__spatial_id is None or not poses:
             return None
-        
+
         ordered_by_distance = []
         for pose in poses:
             
@@ -88,28 +85,16 @@ class TargetSelector:
             orientation = self._pose_orientation(shoulder_l, shoulder_r)
             bisect.insort(ordered_by_distance, PoseOrientationAndDistance(pose, orientation, distance_from_id))
 
-        print(f"poses: {len(ordered_by_distance)}")
-        
+        if self.__collision_detected:
+            print("COLLISION")
+
         if not self.__collision_detected:
             if len(ordered_by_distance) > 1:
                 closest_pose = ordered_by_distance[0].pose
                 second_closest_pose = ordered_by_distance[1].pose
 
-                shoulder_l = closest_pose[KeypointsIndex.LEFT_SHOULDER.value]
-                shoulder_r = closest_pose[KeypointsIndex.RIGHT_SHOULDER.value]    
-
-                neck_base_first = self._extract_neck_base(closest_pose)
-                neck_base_second = self._extract_neck_base(second_closest_pose)
-                
-                shoulder_l_neck_distance = ImageManipulationUtils._calculate_distance_norm(shoulder_l, neck_base_first)
-                shoulder_r_neck_distance = ImageManipulationUtils._calculate_distance_norm(shoulder_r, neck_base_first)
-                safe_range = max(shoulder_l_neck_distance, shoulder_r_neck_distance)
-                
-                distance_between_necks = ImageManipulationUtils._calculate_distance_norm(neck_base_first, neck_base_second)
-                
-                if distance_between_necks <= (safe_range * 1.5):
-                    print("HERE")
-                    self.__collision_detected = True
+                if not self._check_collision(closest_pose, second_closest_pose):
+                    return closest_pose
             elif ordered_by_distance:
                 self.__spatial_id = self._extract_neck_base(ordered_by_distance[0].pose)
                 return ordered_by_distance[0].pose
@@ -136,7 +121,8 @@ class TargetSelector:
             
             self.__spatial_id = self._extract_neck_base(target)
             self.__collision_detected = False
-            
+
+            print("___OK___")
             return target
         else:
             return None
@@ -170,3 +156,38 @@ class TargetSelector:
             return Orientation.FRONT
         else:
             return Orientation.BACK
+
+    def _check_collision(self, closest_pose: list[Point], second_closest_pose: list[Point]):
+        """
+        Used to check if a collision has happened.
+
+        A collision is verified when the two poses that are closest __spatial_id are overlapping.
+
+        Returns:
+            True, if a collision was detected, False otherwise.
+
+        Modifies:
+            self.__collision_detected.
+        """
+    
+        shoulder_l_closest = closest_pose[KeypointsIndex.LEFT_SHOULDER.value]
+        shoulder_r_closest = closest_pose[KeypointsIndex.RIGHT_SHOULDER.value]
+
+        shoulder_l_second = second_closest_pose[KeypointsIndex.LEFT_SHOULDER.value]
+        shoulder_r_second = second_closest_pose[KeypointsIndex.RIGHT_SHOULDER.value]
+
+
+        neck_base_first = self._extract_neck_base(closest_pose)
+                
+        shoulder_l_neck_distance = ImageManipulationUtils._calculate_distance_norm(shoulder_l_closest, neck_base_first)
+        shoulder_r_neck_distance = ImageManipulationUtils._calculate_distance_norm(shoulder_r_closest, neck_base_first)
+        safe_range = max(shoulder_l_neck_distance, shoulder_r_neck_distance)
+                
+        distance_between_neck_shoulder_l = ImageManipulationUtils._calculate_distance_norm(neck_base_first, shoulder_l_second)
+        distance_between_neck_shoulder_r = ImageManipulationUtils._calculate_distance_norm(neck_base_first, shoulder_r_second)
+
+        if distance_between_neck_shoulder_l <= safe_range or distance_between_neck_shoulder_r <= safe_range:
+            self.__collision_detected = True
+            return True
+        
+        return False
