@@ -1,7 +1,7 @@
 from Identifier.FaceIdentifiers.FaceIdentifier import FaceIdentifier
-from Identifier.ImageManipulationUtils import ImageManipulationUtils
+from ImageManipulationUtils import ImageManipulationUtils
 import cv2
-import config
+from TargetDetection.KeypointsIndex import KeypointsIndex
 
 class FaceIdentifierTraditional(FaceIdentifier):
 
@@ -20,28 +20,17 @@ class FaceIdentifierTraditional(FaceIdentifier):
         
         pose, frame = sample
         
-        nose = pose[0]
-        ear_l = pose[7]
-        ear_r = pose[8]
+        nose = pose[KeypointsIndex.NOSE_INDEX.value]
+        ear_l = pose[KeypointsIndex.LEFT_EAR.value]
+        ear_r = pose[KeypointsIndex.RIGHT_EAR.value]
             
         padding = 30
-        ear_to_ear_distance = ImageManipulationUtils._calculate_distance(ear_l, ear_r)
+        ear_to_ear_distance = ImageManipulationUtils._calculate_distance_pixels(ear_l, ear_r)
             
         cropped_frame = ImageManipulationUtils._crop_around(frame, nose, round(padding + ear_to_ear_distance))
 
         if cropped_frame is None:
             return None
-
-        half = round(padding + ear_to_ear_distance) // 2
-        x = int(nose.x * config.width)
-        y = int(nose.y * config.height)
-        top_left = (x - half, y - half)
-        bottom_right = (x + half, y + half)
-        """if frame is not None:
-            img = frame.numpy_view().copy()
-            cv2.rectangle(img, top_left, bottom_right, (0, 255, 0), 2)
-            cv2.imshow("camera", img)
-            cv2.waitKey(1)"""
             
         gray_frame = cv2.cvtColor(cropped_frame, cv2.COLOR_BGR2GRAY)        
         height, width = gray_frame.shape

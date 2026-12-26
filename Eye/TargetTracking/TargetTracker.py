@@ -1,7 +1,7 @@
 import config
 from Point import Point
 from TargetTracking.PID import PID
-import math
+from TargetDetection.KeypointsIndex import KeypointsIndex
 
 class TargetTracker():
     """Class designed for continuous tracking of the target."""
@@ -10,8 +10,8 @@ class TargetTracker():
         """
         Class constructor
         """
-        self.pid_pan = PID(0.18, 0.07, 0.19)
-        self.pid_tilt = PID(0.175, 0.02, 0.2)
+        self.pid_pan = PID(0.35, 0.0, 0.02)
+        self.pid_tilt = PID(0.27, 0.0, 0.01)
         self.deadZone = 0.04
 
     def processTarget(self, target):
@@ -35,8 +35,8 @@ class TargetTracker():
         if target is None:
             return trackingInfo, secondaryInfo
 
-        shoulder_l = target[11]
-        shoulder_r = target[12]
+        shoulder_l = target[KeypointsIndex.LEFT_SHOULDER.value]
+        shoulder_r = target[KeypointsIndex.RIGHT_SHOULDER.value]
 
         error_x = 0
         error_y = 0

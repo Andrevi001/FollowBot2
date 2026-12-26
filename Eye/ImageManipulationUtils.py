@@ -16,8 +16,7 @@ class ImageManipulationUtils():
         Returns:
             numpy.array containing the cropped area
         """
-
-        img = frame.numpy_view()
+        
         h = config.height
         w = config.width
 
@@ -28,10 +27,10 @@ class ImageManipulationUtils():
         if x < 0 or y < 0 or x1 > w or y1 > h:
             return None
 
-        return img[y:y1, x:x1]
+        return frame[y:y1, x:x1]
 
     @staticmethod
-    def _calculate_distance(point_a, point_b):
+    def _calculate_distance_pixels(point_a, point_b):
         """
         Used to calculate the distance between two given Point.
         The calculated distance is in pixels so it depends on the camera resolution (config.width, config.height.)
@@ -45,3 +44,19 @@ class ImageManipulationUtils():
         """
     
         return math.dist([point_a.x * config.width, point_a.y * config.height], [point_b.x * config.width, point_b.y * config.height])
+    
+    @staticmethod
+    def _calculate_distance_norm(point_a, point_b):
+        """
+        Used to calculate the distance between the two given Point.
+        The calculated distance is normalized.
+    
+        Args:
+            point_a: Point, the first point.
+            point_b: Point, the second point.
+        
+        Returns:
+            normalized distance between point_a and point_b.
+        """
+    
+        return math.dist([point_a.x, point_a.y], [point_b.x, point_b.y])

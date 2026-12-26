@@ -21,6 +21,7 @@ class FaceIdentifierLBPH(FaceIdentifierTraditional):
         )
         
     def enroll(self, samples):
+        print("FACE")
         
         gray_frames = []
         

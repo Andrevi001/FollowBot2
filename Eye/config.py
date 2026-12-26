@@ -2,10 +2,11 @@
 width = 680
 height = 480
 
+#Distance logger
 distance_log_path = "./Distance/K_Shoulders.txt"
 
 #Imprinting
-imprinting_frame_num = 80
+imprinting_frame_num = 40
 
 #ChromaticIdentifier init values
 chromatic_id_portion = 0.4
@@ -35,4 +36,4 @@ header_logging = 76
 header_not_found = 78
 
 #TargetSelector
-confirmation_frame_num = 20
+TargetSelector_safety_range = 0.10
